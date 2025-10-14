@@ -1,97 +1,154 @@
-## Aplicação fullstack utilizando MongoDB, NodeJs, React e Redux
-<p align="center">
-  <img src="https://img.shields.io/badge/Mongoose-5.1.1-blue.svg?colorB=449a45">
-  <img src="https://img.shields.io/badge/React-16.3.2-blue.svg">
-  <img src="https://img.shields.io/badge/Redux-4.0.0-blue.svg?colorB=764abc">
-  <img src="https://img.shields.io/badge/Nodejs-9.11.1-blue.svg?colorB=90c53f">
-  <img src="https://img.shields.io/badge/Express-4.16.3-blue.svg?colorB=47535e">
-  <br/>
-  <img src="./doc/img/crud.gif">
-</p>
+# React MongoDB CRUD Application
 
-#### Backend features
-O banco de dados Mongo foi hospedado no MLab por conveniência.
-Foi implementado gravatar para foto de perfil, se o email do usuário tiver um avatar
-no wordpress ela automaticamente é salva no banco.
-Rotas sensíveis foram protegidas por meio de JWT em conjunto com passport.
+A full-stack web application demonstrating CRUD operations using React.js frontend, Node.js backend, and MongoDB database.
 
+## Features
 
-#### Usando
-- Nodejs
-  * Express
-  * Nodemon - Para restartar o server sempre que houver uma alteração
-  * Passport - Para proteger rotas privadas 
-  * Jwt - Para proteger rotas privadas
-  * Bcrypt - Para Cryptografar as senhas de usuários antes de salvar no banco
-- MongoDB
-  * Mongoose
+- **React Frontend**: Modern React.js with hooks and functional components
+- **Node.js Backend**: Express.js RESTful API server
+- **MongoDB Database**: NoSQL database with Mongoose ODM
+- **Full CRUD Operations**: Create, Read, Update, Delete functionality
+- **Responsive Design**: Mobile-friendly user interface
+- **Real-time Updates**: Dynamic content updates without page refresh
 
-#### Frontend features
-Foi usado React em conjunto com Redux e React-router para construir a SPA.
-Rotas protegidas redirecionam para a home e só são acessíveis por meio de auth.
-Localstorage foi utilizado para persistir o state de usuário no recarregamento das páginas.
+## Technology Stack
 
-#### Usando
-- React
-  * Redux - Para gerenciar o state da aplicação
-  * asyncRoutes - As rotas carregam em chunks, dessa forma evita da aplicação ficar pesada num primeiro carregamento
-- Axios - Para fazer as requisições HTTP
-- Local storage nativo - Para persistir o state e o auth nas rotas privadas
-- MaterialUI components
+### Frontend
+- React.js 18+
+- React Hooks (useState, useEffect)
+- Axios for HTTP requests
+- CSS3 with responsive design
+- ES6+ JavaScript
 
-## Como iniciar a aplicação
-
-#### Requerimentos
-
+### Backend
 - Node.js
-- NPM
+- Express.js
+- Mongoose (MongoDB ODM)
+- CORS enabled
+- RESTful API architecture
 
-### Instalando os pacotes
+### Database
+- MongoDB
+- Collections with schema validation
+- Indexing for performance
 
-Execute o comando abaixo para instalar as dependências:
-``` bash
-npm install
+## Installation
+
+### Prerequisites
+- Node.js (v14 or higher)
+- MongoDB (local or cloud instance)
+- npm or yarn package manager
+
+### Setup Instructions
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd project-react-web-javascript_mongodb-crud
+   ```
+
+2. **Install backend dependencies**
+   ```bash
+   cd backend
+   npm install
+   ```
+
+3. **Install frontend dependencies**
+   ```bash
+   cd ../frontend
+   npm install
+   ```
+
+4. **Configure MongoDB**
+   - Update connection string in `backend/config/database.js`
+   - Ensure MongoDB is running locally or use MongoDB Atlas
+
+5. **Start the application**
+   ```bash
+   # Start backend server (port 5000)
+   cd backend
+   npm start
+
+   # Start frontend server (port 3000)
+   cd ../frontend
+   npm start
+   ```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/items` | Get all items |
+| GET | `/api/items/:id` | Get item by ID |
+| POST | `/api/items` | Create new item |
+| PUT | `/api/items/:id` | Update item by ID |
+| DELETE | `/api/items/:id` | Delete item by ID |
+
+## Project Structure
+
+```
+project-react-web-javascript_mongodb-crud/
+├── backend/
+│   ├── models/          # Mongoose schemas
+│   ├── routes/          # Express routes
+│   ├── controllers/     # Route controllers
+│   ├── config/          # Database configuration
+│   └── server.js        # Main server file
+├── frontend/
+│   ├── src/
+│   │   ├── components/  # React components
+│   │   ├── services/    # API service functions
+│   │   ├── hooks/       # Custom React hooks
+│   │   └── App.js       # Main App component
+│   └── public/          # Static assets
+└── README.md
 ```
 
-### Iniciando o servidor
+## Usage
 
-Execute o comando abaixo para iniciar o Nodejs e conectar ao banco de dados MongoDB:
-``` bash
-npm run server
+1. **Create**: Use the form to add new items to the database
+2. **Read**: View all items in a responsive list/table format
+3. **Update**: Click edit button to modify existing items
+4. **Delete**: Remove items with confirmation dialog
+
+## Features in Detail
+
+### React Components
+- Reusable component architecture
+- State management with React hooks
+- Form validation and error handling
+- Loading states and user feedback
+
+### Backend API
+- Express middleware for parsing and CORS
+- Mongoose models with validation
+- Error handling and status codes
+- RESTful routing conventions
+
+### Database Operations
+- Efficient MongoDB queries
+- Data validation and sanitization
+- Connection pooling and optimization
+- Error handling for database operations
+
+## Development
+
+### Available Scripts
+- `npm start` - Start development server
+- `npm build` - Build for production
+- `npm test` - Run test suite
+- `npm run dev` - Start with nodemon (backend)
+
+### Environment Variables
+Create `.env` file in backend directory:
+```
+MONGODB_URI=mongodb://localhost:27017/your-database
+PORT=5000
+NODE_ENV=development
 ```
 
-Aguarde a execução e a API estará rodando na Url  `http://localhost:8001/api/`
+## Author
+Antonio Escalante <antonbronnfjell@outlook.com>
 
-Os endpoints disponíveis são:
-- Post - Login [more](https://documenter.getpostman.com/view/4374482/teste-fullstack/RW87p9Mq#0e46cf7d-edf9-416c-bfab-84022d8a346e)
-- Post - Register [more](https://documenter.getpostman.com/view/4374482/teste-fullstack/RW87p9Mq#db625518-ec7d-41c7-9894-189322033ac6)
-- Put  - Update Profile [more](https://documenter.getpostman.com/view/4374482/teste-fullstack/RW87p9Mq#ee34ae20-fe46-46f5-8666-7ed784448d65)
-- Del  - Delete Account [more](https://documenter.getpostman.com/view/4374482/teste-fullstack/RW87p9Mq#1481a07f-160a-4b9c-ba95-7ceb20266b53)
-- Get  - List Users [more](https://documenter.getpostman.com/view/4374482/teste-fullstack/RW87p9Mq#5f812e40-7bf1-47e8-87bb-1390b2fdf70b)
-
-[A documentação completa pode ser encontrada no Postman](https://documenter.getpostman.com/view/4374482/teste-fullstack/RW87p9Mq)
-
-Deixe o servidor rodando em um terminal, abra outro e siga para o próximo passo:
-
-### Iniciando a SPA React
-
-Para isso basta executar o comando abaixo, e pronto! :D
-``` bash
-npm start
-```
-
-A aplicação irá iniciar automaticamente no browser na Url `http://localhost:3000`
-
-<br/>
-
-### Copyright and license
-The MIT License (MIT). Please see License File for more information.
-
-<br/>
-<br/>
-
-<p align="center"><img src="http://www.jeffersonribeiro.com/assets/img/apple-icon-180x180.png" width="35" height="35"/></p>
-<p align="center">
-<sub>A little project by <a href="http://www.jeffersonribeiro.com/">Jefferson Ribeiro</a></sub>
-</p>
-
+## License
+Educational project demonstrating full-stack web development with React and MongoDB.
